@@ -8,9 +8,10 @@ import ContentCarousel from '../components/ContentCarousel';
 import { MOCK_CONTENT } from '../constants';
 import ImageWithLoader from '../components/ImageWithLoader';
 import CheckIcon from '../components/icons/CheckIcon';
+import Spinner from '../components/Spinner';
 
 interface DetailPageProps {
-  content: ContentItem;
+  content: ContentItem | null;
   onPlay: () => void;
   onBack: () => void;
   onSelectContent: (item: ContentItem) => void;
@@ -19,6 +20,14 @@ interface DetailPageProps {
 }
 
 const DetailPage: React.FC<DetailPageProps> = ({ content, onPlay, onBack, onSelectContent, myList, onToggleMyList }) => {
+  if (!content) {
+    return (
+      <div className="flex items-center justify-center h-screen">
+        <Spinner className="w-16 h-16" />
+      </div>
+    );
+  }
+
   const [activeTab, setActiveTab] = useState(content.seasons ? content.seasons[0].season : 0);
   const isInMyList = myList.includes(content.id);
 

@@ -47,10 +47,16 @@ const App: React.FC = () => {
     setHistoryStack(['landing']);
   };
 
-  const handleSelectContent = (content: ContentItem) => {
-    setSelectedContent(content);
+  const handleSelectContent = useCallback((content: ContentItem) => {
+    // Set to null to show loading spinner on detail page
+    setSelectedContent(null);
     navigateTo('detail');
-  };
+
+    // Simulate network request to fetch content details
+    setTimeout(() => {
+      setSelectedContent(content);
+    }, 1000);
+  }, [navigateTo]);
 
   const handleToggleMyList = useCallback((contentId: number) => {
     setMyList(prevList => {
@@ -83,7 +89,8 @@ const App: React.FC = () => {
       case 'home':
         return <HomePage {...commonPageProps} />;
       case 'detail':
-        return selectedContent ? <DetailPage content={selectedContent} onPlay={() => navigateTo('player')} onBack={goBack} {...commonPageProps} /> : <HomePage {...commonPageProps} />;
+        // DetailPage will now handle its own loading state when content is null
+        return <DetailPage content={selectedContent} onPlay={() => navigateTo('player')} onBack={goBack} {...commonPageProps} />;
       case 'player':
         return selectedContent ? <PlayerPage content={selectedContent} onBack={goBack} /> : <HomePage {...commonPageProps} />;
       case 'profile':
